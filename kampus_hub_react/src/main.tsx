@@ -11,6 +11,9 @@ import NewsPage from "./components/pages/NewsPage.tsx";
 import { createBrowserRouter, Outlet, RouterProvider } from "react-router-dom";
 import { LayoutSearchAnythingProvider } from "./context/useSearchAnythingContext.tsx";
 import AddCollege from "./components/pages/AddCollege.tsx";
+import CollegeCoursePage from "./components/pages/CollegeCoursePage.tsx";
+import CollegeCourseDetailPage from "./components/pages/CollegeCourseDetailPage.tsx";
+import MeetingSessionPage from "./components/pages/MeetingSessionPage.tsx";
 import Login from "./components/pages/auth/Login.tsx";
 import Register from "./components/pages/auth/Register.tsx";
 import { AuthContextProvider } from "./context/useAuthContext.tsx";
@@ -45,6 +48,30 @@ const router = createBrowserRouter([
         element: (
           <AdminRoute>
             <AddCollege />
+          </AdminRoute>
+        ),
+      },
+      {
+        path: "/mata-kuliah",
+        element: (
+          <AdminRoute>
+            <CollegeCoursePage />
+          </AdminRoute>
+        ),
+      },
+      {
+        path: "/mata-kuliah/:id",
+        element: (
+          <AdminRoute>
+            <CollegeCourseDetailPage />
+          </AdminRoute>
+        ),
+      },
+      {
+        path: "/pertemuan",
+        element: (
+          <AdminRoute>
+            <MeetingSessionPage />
           </AdminRoute>
         ),
       },

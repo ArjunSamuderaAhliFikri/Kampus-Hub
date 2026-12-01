@@ -2,6 +2,8 @@
 
 import {
   Bell,
+  BookOpen,
+  CalendarClock,
   LayoutDashboard,
   LogOut,
   Mail,
@@ -111,6 +113,38 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
                 >
                   <UsersRound strokeWidth={1} />
                   <span className="text-md">Mahasiswa</span>
+                </NavLink>
+              </li>
+              <li>
+                <NavLink
+                  to="/mata-kuliah"
+                  onClick={() => setIsShowSidebar(false)}
+                  className={({ isActive }) =>
+                    `flex items-center gap-x-2 border-l-4 px-3 py-1.5 text-slate-100 transition-colors hover:bg-emerald-700/40 ${
+                      isActive
+                        ? "border-emerald-300 bg-emerald-700/40 font-medium"
+                        : "border-transparent font-normal"
+                    }`
+                  }
+                >
+                  <BookOpen strokeWidth={1} />
+                  <span className="text-md">Mata Kuliah</span>
+                </NavLink>
+              </li>
+              <li>
+                <NavLink
+                  to="/pertemuan"
+                  onClick={() => setIsShowSidebar(false)}
+                  className={({ isActive }) =>
+                    `flex items-center gap-x-2 border-l-4 px-3 py-1.5 text-slate-100 transition-colors hover:bg-emerald-700/40 ${
+                      isActive
+                        ? "border-emerald-300 bg-emerald-700/40 font-medium"
+                        : "border-transparent font-normal"
+                    }`
+                  }
+                >
+                  <CalendarClock strokeWidth={1} />
+                  <span className="text-md">Pertemuan</span>
                 </NavLink>
               </li>
             </ul>

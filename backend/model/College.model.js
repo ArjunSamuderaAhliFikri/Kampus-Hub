@@ -9,28 +9,40 @@ const CollegeSchema = new mongoose.Schema({
   password: {
     type: String,
     required: true,
-    default: "",
   },
+
   gender: {
     type: String,
     required: true,
   },
+
   address: {
     type: String,
     required: true,
   },
+
   faculty: {
-    type: String,
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Faculty",
     required: true,
   },
+
   isActive: {
     type: Boolean,
     default: false,
   },
+
   nim: {
     type: String,
     required: true,
   },
+
+  college_course_id: [
+    {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "CollegeCourse",
+    },
+  ],
 });
 
 const College = mongoose.model("College", CollegeSchema);

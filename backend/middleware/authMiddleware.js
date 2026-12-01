@@ -28,4 +28,28 @@ const authMiddleware = async (req, res, next) => {
   }
 };
 
-module.exports = { authMiddleware };
+const authorizeRoles = (...allowedRoles) => {
+  return (req, res, next) => {
+    if (!req.user || !req.user.role) {
+      return res.status(401).json({
+        success: false,
+        error: "Unauthorized",
+        message: "Autentikasi pengguna tidak valid!",
+        user: req.user,
+      });
+    }
+
+    if (!allowedRoles.includes(req.user.role)) {
+      return res.status(403).json({
+        success: false,
+        error: "Forbidden",
+        message: "Anda tidak memiliki hak akses untuk melakukan aksi ini!",
+        user: req.user,
+      });
+    }
+
+    next();
+  };
+};
+
+module.exports = { authMiddleware, authorizeRoles };

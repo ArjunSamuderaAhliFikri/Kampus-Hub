@@ -131,6 +131,8 @@ const login = async (req, res) => {
     return res.json({
       message: `Berhasil login sebagai ${payload.role}!`,
       user: payload,
+      accessToken,
+      refreshToken,
     });
   } catch (error) {
     console.error("Login Error:", error);
